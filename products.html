@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products | SparkAAC, a free AAC app for nonverbal and autistic children | Meridian Behavioral Pathways</title>
+    <meta name="description" content="SparkAAC is a free AAC speech app for nonverbal and autistic children. Tap picture symbols to build sentences and speak them out loud. Works offline, no ads. Get it on Google Play.">
+    <meta property="og:title" content="SparkAAC: a free AAC app for nonverbal children">
+    <meta property="og:description" content="Tap symbols, build sentences, speak. Free, offline, private. By Meridian Behavioral Pathways.">
+    <meta property="og:image" content="https://meridianaba.com/assets/sparkaac/tablet-home.webp">
+    <link rel="canonical" href="https://meridianaba.com/products.html">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --brand-teal: #0f766e; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #fff; }
+        .hero-gradient { background: linear-gradient(135deg, #f0f9fb 0%, #ffffff 100%); }
+        
+        .modal { 
+            display: none; 
+            position: fixed; 
+            z-index: 100; 
+            left: 0; 
+            top: 0; 
+            width: 100%; 
+            height: 100%; 
+            background-color: rgba(15, 23, 42, 0.9); 
+            backdrop-filter: blur(8px); 
+        }
+        .modal.active { 
+            display: flex !important; 
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-link { font-size: 0.875rem; font-weight: 600; color: #475569; transition: color 0.2s; }
+        .nav-link:hover { color: #0f766e; }
+        
+        .img-card { transition: transform 0.3s ease, box-shadow 0.3s ease; border-radius: 1rem; overflow: hidden; }
+        .img-card:hover { transform: translateY(-8px); box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1); }
+        
+        @keyframes pulse-soft {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.7; }
+        }
+        .pulse-dot { animation: pulse-soft 2s infinite; }
+
+        .hp-field { display: none !important; visibility: hidden !important; pointer-events: none; }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            padding: 16px 24px;
+            border-radius: 12px;
+            background: #1e293b;
+            color: white;
+            font-weight: 600;
+            transform: translateY(150%);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 200;
+        }
+        .toast.visible { transform: translateY(0); }
+    </style>
+</head>
+<body>
+    <nav class="sticky top-0 w-full z-50 bg-white/95 backdrop-blur-md border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <!-- Brand Logo with SVG -->
+            <a href="/" class="flex items-center gap-3 group cursor-pointer transition-opacity">
+                <svg width="42" height="42" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="group-hover:scale-105 transition-transform">
+                    <rect width="100" height="100" rx="22" fill="#0f766e"/>
+                    <path d="M25 70L42 35L59 70" stroke="white" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M42 70L59 35L76 70" stroke="white" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity="0.4"/>
+                    <circle cx="59" cy="28" r="6" fill="#f59e0b" />
+                </svg>
+                <div class="flex flex-col">
+                    <span class="font-extrabold text-xl tracking-tight text-teal-900 leading-none uppercase">Meridian</span>
+                    <span class="text-[9px] tracking-[0.25em] font-bold text-teal-600 uppercase">Behavioral Pathways</span>
+                </div>
+            </a>
+            
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="/#about" class="nav-link">About Us</a>
+                <a href="/#services" class="nav-link">Services</a>
+                <a href="/#clinical" class="nav-link">Clinical Model</a>
+                <a href="/#faq" class="nav-link">FAQ</a>
+                <a href="/products.html" class="nav-link" style="color:#0f766e">Products</a>
+                <div class="flex items-center gap-6 pl-4 border-l border-slate-200">
+                    <a href="tel:7322792799" class="flex items-center gap-2 text-teal-800 font-bold text-sm hover:text-teal-600 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                        </svg>
+                        (732) 279-2799
+                    </a>
+                    <a href="/" class="bg-teal-700 text-white px-6 py-2.5 rounded-full font-semibold hover:bg-teal-800 transition-all text-sm shadow-md">Start Intake</a>
+                </div>
+            </div>
+            
+            <button class="md:hidden text-slate-600" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" /></svg>
+            </button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-100 px-6 py-4 flex flex-col space-y-4">
+            <a href="/" class="nav-link" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Home</a>
+            <a href="/#about" class="nav-link" onclick="document.getElementById('mobile-menu').classList.add('hidden')">About Us</a>
+            <a href="/#services" class="nav-link" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Services</a>
+            <a href="/#clinical" class="nav-link" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Clinical Model</a>
+            <a href="/products.html" class="nav-link" style="color:#0f766e">Products</a>
+            <hr class="border-slate-100">
+            <a href="tel:7322792799" class="flex items-center justify-center gap-3 py-3 bg-slate-50 rounded-xl text-teal-800 font-bold">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+                Call (732) 279-2799
+            </a>
+            <a href="/" class="bg-teal-700 text-white px-6 py-4 rounded-xl font-bold w-full shadow-lg text-center">Start Intake</a>
+        </div>
+    </nav>
+
+    <!-- Products intro -->
+    <header class="hero-gradient pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-6">
+            <p class="text-xs font-bold tracking-[0.25em] text-teal-600 uppercase mb-3">Our products</p>
+            <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight max-w-3xl">Tools that carry therapy into everyday life</h1>
+            <p class="mt-4 text-lg text-slate-500 max-w-2xl">Built by the Meridian team for the children and families we serve, and free for anyone who needs them.</p>
+            <a href="#sparkaac" class="mt-10 flex items-center gap-5 p-5 pr-7 bg-white rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow max-w-xl group">
+                <img src="/assets/sparkaac/icon.png" alt="SparkAAC app icon" class="h-16 w-16 rounded-2xl">
+                <div class="flex-1">
+                    <p class="font-extrabold text-slate-900 text-lg">SparkAAC</p>
+                    <p class="text-sm text-slate-500">Free AAC communication app for nonverbal children · Android</p>
+                </div>
+                <span class="text-teal-700 font-bold text-sm group-hover:translate-x-1 transition-transform">View &rarr;</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- SparkAAC hero -->
+    <section id="sparkaac" class="py-20" style="background:#1f2a44">
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-14 items-center">
+            <div class="text-white">
+                <div class="flex items-center gap-4 mb-6">
+                    <img src="/assets/sparkaac/icon.png" alt="" class="h-14 w-14 rounded-2xl ring-1 ring-white/10">
+                    <span class="text-2xl font-extrabold tracking-tight">SparkAAC</span>
+                </div>
+                <h2 class="text-4xl md:text-5xl font-extrabold leading-tight tracking-tight">Give every child a voice.</h2>
+                <p class="mt-5 text-lg text-slate-300 leading-relaxed max-w-xl">SparkAAC is a free AAC speech app for nonverbal and minimally verbal children. Tap picture symbols to build a sentence, then tap Speak and the app says it out loud.</p>
+                <div class="mt-8 flex flex-wrap items-center gap-6">
+                    <a href="https://play.google.com/store/apps/details?id=app.sparkaac" target="_blank" rel="noopener" class="inline-flex items-center gap-3 bg-slate-900 text-white pl-5 pr-6 py-3.5 rounded-2xl font-bold hover:bg-slate-800 transition-all shadow-lg ">
+                    <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3.5v17a1 1 0 0 0 1.5.86l14.7-8.5a1 1 0 0 0 0-1.72L5.5 2.64A1 1 0 0 0 4 3.5z"/></svg>
+                    <span class="flex flex-col leading-tight text-left"><span class="text-[11px] font-semibold text-slate-300">Download free on</span><span class="text-lg">Google Play</span></span></a>
+                    <div class="flex items-center gap-4 bg-white rounded-2xl p-3 pr-5">
+                        <img src="/assets/sparkaac/play-qr.svg" alt="QR code to SparkAAC on Google Play" class="h-24 w-24">
+                        <p class="text-slate-700 text-sm font-semibold leading-snug">Scan with your<br>Android phone<br>or tablet</p>
+                    </div>
+                </div>
+                <p class="mt-6 text-sm text-slate-400">Free · Works offline · No ads or tracking</p>
+            </div>
+            <div class="relative">
+                <img src="/assets/sparkaac/tablet-home.webp" alt="SparkAAC core board on a tablet, with the sentence I want play" class="w-full rounded-3xl shadow-2xl ring-4 ring-white/10">
+                <img src="/assets/sparkaac/phone-food.webp" alt="SparkAAC food board on a phone" class="hidden md:block absolute -bottom-10 -left-8 w-36 rounded-2xl shadow-2xl ring-4 ring-white/10">
+            </div>
+        </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight text-center">Tap. Build. Speak.</h2>
+            <div class="mt-12 grid md:grid-cols-3 gap-8 text-center">
+                <div><div class="mx-auto h-14 w-14 rounded-2xl flex items-center justify-center text-2xl font-extrabold" style="background:#ffe26a">1</div><h3 class="mt-4 font-extrabold text-lg text-slate-900">Tap a symbol</h3><p class="mt-2 text-slate-500 text-sm">Colour-coded buttons make words easy to find.</p></div>
+                <div><div class="mx-auto h-14 w-14 rounded-2xl flex items-center justify-center text-2xl font-extrabold" style="background:#a6e89a">2</div><h3 class="mt-4 font-extrabold text-lg text-slate-900">Build a sentence</h3><p class="mt-2 text-slate-500 text-sm">Words line up in the sentence strip: "I want apple".</p></div>
+                <div><div class="mx-auto h-14 w-14 rounded-2xl flex items-center justify-center text-2xl font-extrabold" style="background:#a8d0ff">3</div><h3 class="mt-4 font-extrabold text-lg text-slate-900">Speak it out loud</h3><p class="mt-2 text-slate-500 text-sm">One tap and SparkAAC says the whole message.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <p class="text-xs font-bold tracking-[0.25em] text-teal-600 uppercase mb-3 text-center">Everything included, free</p>
+            <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight text-center">Designed with families, teachers and therapists</h2>
+            <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="p-7 rounded-3xl bg-white border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="h-2 w-12 rounded-full mb-5" style="background:#ffe26a"></div>
+                    <h3 class="text-lg font-extrabold text-slate-900 mb-2">Built for motor planning</h3>
+                    <p class="text-slate-500 leading-relaxed text-sm">Every word appears once, boards never scroll, and buttons stay in the same place. Children learn where words live, so talking gets faster.</p>
+                </div>
+                <div class="p-7 rounded-3xl bg-white border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="h-2 w-12 rounded-full mb-5" style="background:#a6e89a"></div>
+                    <h3 class="text-lg font-extrabold text-slate-900 mb-2">Core words and category boards</h3>
+                    <p class="text-slate-500 leading-relaxed text-sm">The words children use most, plus boards for food, drinks, feelings, people, places, play and body.</p>
+                </div>
+                <div class="p-7 rounded-3xl bg-white border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="h-2 w-12 rounded-full mb-5" style="background:#a8d0ff"></div>
+                    <h3 class="text-lg font-extrabold text-slate-900 mb-2">Sentences, spoken out loud</h3>
+                    <p class="text-slate-500 leading-relaxed text-sm">Tap symbols to build "I want apple", then tap Speak. Child, teen and adult voice profiles.</p>
+                </div>
+                <div class="p-7 rounded-3xl bg-white border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="h-2 w-12 rounded-full mb-5" style="background:#ffc58c"></div>
+                    <h3 class="text-lg font-extrabold text-slate-900 mb-2">Works fully offline</h3>
+                    <p class="text-slate-500 leading-relaxed text-sm">No internet needed at home, at school or in the car. Speech uses the device's own voices.</p>
+                </div>
+                <div class="p-7 rounded-3xl bg-white border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="h-2 w-12 rounded-full mb-5" style="background:#ffbcd6"></div>
+                    <h3 class="text-lg font-extrabold text-slate-900 mb-2">Private by design</h3>
+                    <p class="text-slate-500 leading-relaxed text-sm">No accounts, no ads, no tracking. Boards and photos stay on the device.</p>
+                </div>
+                <div class="p-7 rounded-3xl bg-white border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="h-2 w-12 rounded-full mb-5" style="background:#d9c2ff"></div>
+                    <h3 class="text-lg font-extrabold text-slate-900 mb-2">Caregiver controls</h3>
+                    <p class="text-slate-500 leading-relaxed text-sm">PIN lock for settings, app pinning on Android, your own photos and words, backup and restore.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Screens -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight text-center">On phones and tablets</h2>
+            <p class="mt-3 text-slate-500 text-center">Boards fit any screen automatically, in portrait or landscape, light or dark.</p>
+            <div class="mt-12 grid grid-cols-2 md:grid-cols-4 gap-5">
+                <img src="/assets/sparkaac/phone-home.webp" alt="Core board with the sentence I want play" class="rounded-2xl shadow-lg">
+                <img src="/assets/sparkaac/phone-food.webp" alt="Food board with the sentence I want apple" class="rounded-2xl shadow-lg">
+                <img src="/assets/sparkaac/phone-feelings.webp" alt="Feelings board with the sentence I feel happy" class="rounded-2xl shadow-lg">
+                <img src="/assets/sparkaac/phone-dark.webp" alt="Core board in dark mode" class="rounded-2xl shadow-lg">
+            </div>
+        </div>
+    </section>
+
+    <!-- Who it's for -->
+    <section class="py-20 bg-slate-50">
+        <div class="max-w-5xl mx-auto px-6 grid md:grid-cols-3 gap-6">
+            <div class="p-7 bg-white rounded-3xl border border-slate-100"><h3 class="font-extrabold text-slate-900 text-lg">For families</h3><p class="mt-2 text-sm text-slate-500 leading-relaxed">A talker for home, outings and car rides, with your own photos and words.</p></div>
+            <div class="p-7 bg-white rounded-3xl border border-slate-100"><h3 class="font-extrabold text-slate-900 text-lg">For classrooms</h3><p class="mt-2 text-sm text-slate-500 leading-relaxed">A consistent communication board for special education, on any Android tablet.</p></div>
+            <div class="p-7 bg-white rounded-3xl border border-slate-100"><h3 class="font-extrabold text-slate-900 text-lg">For therapists</h3><p class="mt-2 text-sm text-slate-500 leading-relaxed">A free AAC option to use alongside speech and ABA therapy sessions.</p></div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-20" style="background:#1f2a44">
+        <div class="max-w-4xl mx-auto px-6 text-center text-white">
+            <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight">Get SparkAAC free on Google Play</h2>
+            <p class="mt-3 text-slate-300">Scan the code or tap the button on your Android phone or tablet.</p>
+            <div class="mt-8 flex flex-wrap items-center justify-center gap-8">
+                <img src="/assets/sparkaac/play-qr.svg" alt="QR code to SparkAAC on Google Play" class="h-36 w-36 bg-white rounded-2xl p-3">
+                <a href="https://play.google.com/store/apps/details?id=app.sparkaac" target="_blank" rel="noopener" class="inline-flex items-center gap-3 bg-slate-900 text-white pl-5 pr-6 py-3.5 rounded-2xl font-bold hover:bg-slate-800 transition-all shadow-lg ">
+                    <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3.5v17a1 1 0 0 0 1.5.86l14.7-8.5a1 1 0 0 0 0-1.72L5.5 2.64A1 1 0 0 0 4 3.5z"/></svg>
+                    <span class="flex flex-col leading-tight text-left"><span class="text-[11px] font-semibold text-slate-300">Download free on</span><span class="text-lg">Google Play</span></span></a>
+            </div>
+            <p class="mt-10 text-xs text-slate-400">SparkAAC is a communication aid. It does not diagnose or treat any condition and does not replace advice from a speech-language pathologist.<br>
+            <a href="/sparkaac/privacy.html" class="underline hover:text-white">Privacy policy</a> · <a href="/sparkaac/terms.html" class="underline hover:text-white">Terms of service</a> · Symbols by Mulberry Symbols and OpenMoji (CC BY-SA 4.0)</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <div class="flex flex-col items-center mb-8">
+                <svg width="60" height="60" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="mb-4">
+                    <rect width="100" height="100" rx="22" fill="#0f766e"/>
+                    <path d="M25 70L42 35L59 70" stroke="white" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M42 70L59 35L76 70" stroke="white" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity="0.4"/>
+                    <circle cx="59" cy="28" r="6" fill="#f59e0b" />
+                </svg>
+                <span class="font-extrabold text-2xl tracking-tight text-white leading-none uppercase">Meridian</span>
+                <span class="text-[10px] tracking-[0.3em] font-bold text-teal-400 uppercase mt-2">Behavioral Pathways</span>
+            </div>
+            <!-- Added Direct Contact Section in Footer -->
+            <div class="mb-12 grid md:grid-cols-2 gap-4 max-w-2xl mx-auto">
+                <a href="tel:7322792799" class="p-4 bg-slate-800/50 rounded-2xl border border-slate-700 hover:border-teal-500 transition-colors group">
+                    <p class="text-[10px] uppercase tracking-widest text-slate-500 mb-1">Direct Line</p>
+                    <p class="text-lg font-bold text-white group-hover:text-teal-400 transition-colors">(732) 279-2799</p>
+                </a>
+                <div class="p-4 bg-slate-800/50 rounded-2xl border border-slate-700">
+                    <p class="text-[10px] uppercase tracking-widest text-slate-500 mb-1">Hours</p>
+                    <p class="text-sm font-bold text-white italic">Clinical Intake: Mon-Fri 8am-6pm</p>
+                </div>
+            </div>
+            <p class="text-slate-400 text-sm mb-6 max-w-md mx-auto">Dedicated to raising the standard of home-based ABA therapy through play and connection.</p>
+            <div class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">
+                © 2025 Meridian Behavioral Pathways LLC
+            </div>
+            <div class="mt-4 text-xs text-slate-500">
+                <a href="/sparkaac/privacy.html" class="hover:text-teal-400 transition-colors">SparkAAC privacy policy</a> · <a href="/sparkaac/terms.html" class="hover:text-teal-400 transition-colors">SparkAAC terms of service</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
